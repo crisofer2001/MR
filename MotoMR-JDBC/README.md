@@ -1,28 +1,48 @@
 # Moto MR - Modulo de inventario (Java + JDBC + MySQL)
 
-CRUD de la tabla `PRODUCTO` de la base `moto_mr` con JDBC.
+Aplicacion de escritorio (Java Swing) con CRUD de la tabla `PRODUCTO` de la base `moto_mr`,
+conectada por JDBC. Tambien incluye una version de consola (`MainConsola`).
 
-## Estructura
-- `src/com/motomr/conexion`  : conexion a la BD (ConexionBD)
-- `src/com/motomr/modelo`    : clases de entidad (Producto)
-- `src/com/motomr/dao`       : acceso a datos (ProductoDAO)
-- `src/com/motomr/principal` : menu de consola (Main)
-- `database/moto-mr.sql`   : script unificado (tablas + datos de prueba)
-- `lib/` : coloque aqui `mysql-connector-j-X.X.X.jar`
+## Funciones (CRUD)
+| Operacion | Como se hace en la interfaz |
+|---|---|
+| Insertar | Llenar el formulario y pulsar **Insertar** |
+| Consultar | La tabla lista todos los productos; el buscador filtra por nombre o codigo |
+| Actualizar | Seleccionar una fila, cambiar los datos y pulsar **Actualizar** |
+| Eliminar | Seleccionar una fila y pulsar **Eliminar** (pide confirmacion) |
 
-## Ejecutar
-1. Ejecutar `database/moto-mr.sql` en MySQL/MariaDB (recrea las tablas).
-2. Ajustar usuario y clave en `ConexionBD.java`.
-3. Agregar el .jar del conector al classpath (NetBeans/Eclipse: Libraries > Add JAR).
-4. Ejecutar `com.motomr.principal.Main`.
+Validaciones: campos obligatorios, precio mayor a 0, stock entero de 0 en adelante y codigo no repetido.
 
-## Funciones
-Insertar, listar, buscar por id, buscar por nombre o codigo, actualizar y eliminar productos,
-con validacion de datos (campos obligatorios, precio > 0, stock >= 0) y confirmacion al eliminar.
+## Como ejecutarlo
+Requisitos: JDK 11 o superior y MySQL. El conector `mysql-connector-j` debe estar en la carpeta `lib/`.
 
-## Estandares
-Paquetes en minuscula; clases en PascalCase; metodos y variables en camelCase.
-Tablas y columnas se usan tal cual estan en el script SQL (PRODUCTO, ID_Producto, Codigo, ...).
+1. Ejecutar `database/moto-mr.sql` en MySQL (recrea las tablas y carga datos de prueba).
+2. Si MySQL usa otro usuario, clave o puerto, editar `db.properties`
+   (o definir las variables de entorno `MOTOMR_DB_USUARIO`, `MOTOMR_DB_CLAVE`, `MOTOMR_DB_HOST`, `MOTOMR_DB_PUERTO`).
+   Por defecto usa `localhost:3306`, usuario `root` y clave vacia.
+3. Abrir la interfaz:
+   - Windows: doble clic en `ejecutar.bat`.
+   - Git Bash, Linux o macOS: `bash ejecutar.sh`.
+   - NetBeans o Eclipse: agregar el `.jar` de `lib/` como libreria y ejecutar la clase `com.motomr.principal.Main`.
+
+## Estructura (paquetes)
+- `com.motomr.conexion` : ConexionBD (conexion JDBC y configuracion)
+- `com.motomr.modelo` : Producto (entidad)
+- `com.motomr.dao` : ProductoDAO (insertar, consultar, actualizar, eliminar)
+- `com.motomr.vista` : VentanaProductos y PanelProductos (interfaz Swing)
+- `com.motomr.principal` : Main (interfaz grafica) y MainConsola (menu de consola)
+
+## Estandares de codificacion
+| Elemento | Convencion | Ejemplos |
+|---|---|---|
+| Paquetes | minuscula, sin guiones | `com.motomr.dao`, `com.motomr.vista` |
+| Clases | PascalCase, sustantivos | `ProductoDAO`, `PanelProductos`, `ConexionBD` |
+| Metodos | camelCase, empiezan con verbo | `insertarProducto`, `buscarPorTexto`, `mostrarEnTabla` |
+| Variables y atributos | camelCase, nombres descriptivos | `idProducto`, `campoCodigo`, `productosMostrados` |
+| Constantes | MAYUSCULAS con guion bajo | `PRECIO_MAXIMO`, `COLOR_ERROR` |
+
+Las tablas y columnas de MySQL se usan como estan en el script (`PRODUCTO`, `ID_Producto`, `Codigo`, ...).
+
 ## Referencias del proyecto
 - Prototipo: frontend/productos.html
 - Base de datos: database/moto-mr.sql
