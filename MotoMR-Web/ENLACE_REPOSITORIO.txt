@@ -1,0 +1,5 @@
+Proyecto: Moto MR POS - Modulo web de productos (Servlets y JSP)
+Aprendiz: Cristian Quitan Acevedo
+Repositorio: https://github.com/crisofer2001/MR.git
+Enlace web: https://github.com/crisofer2001/MR
+Carpeta del modulo: https://github.com/crisofer2001/MR/tree/main/MotoMR-Web

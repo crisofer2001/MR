@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${titulo} &middot; Moto MR</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/estilos.css">
+</head>
+<body>
+<header class="top">
+<span class="marca"><b>MR</b> Moto MR POS</span>
+<nav>
+<a href="${pageContext.request.contextPath}/index.jsp">Inicio</a>
+<a href="${pageContext.request.contextPath}/productos">Productos</a>
+</nav>
+</header>
+<main>
