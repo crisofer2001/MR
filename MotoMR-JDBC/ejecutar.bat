@@ -8,14 +8,11 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-if exist bin\sources.txt del /q bin\sources.txt
-for /r src %%f in (*.java) do echo "%%f" >> bin\sources.txt
-javac -encoding UTF-8 -d bin @bin\sources.txt
+javac -encoding UTF-8 -sourcepath src -d bin src\com\motomr\principal\Main.java src\com\motomr\principal\MainConsola.java
 if errorlevel 1 (
     echo Error al compilar. Revise los mensajes anteriores.
     pause
     exit /b 1
 )
-del /q bin\sources.txt
 java -cp "bin;lib\*" com.motomr.principal.Main
 pause
