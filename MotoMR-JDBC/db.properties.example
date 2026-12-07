@@ -1,0 +1,7 @@
+# Copia este archivo como db.properties y configura tu propio servidor MySQL.
+# No incluyas contrasenas personales en el repositorio.
+host=localhost
+puerto=3306
+base=moto_mr
+usuario=USUARIO_LOCAL
+clave=CONTRASENA_LOCAL

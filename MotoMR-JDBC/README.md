@@ -13,17 +13,35 @@ conectada por JDBC. Tambien incluye una version de consola (`MainConsola`).
 
 Validaciones: campos obligatorios, precio mayor a 0, stock entero de 0 en adelante y codigo no repetido.
 
-## Como ejecutarlo
-Requisitos: JDK 11 o superior y MySQL. El conector `mysql-connector-j` debe estar en la carpeta `lib/`.
+## Requisitos
+- JDK 11 o superior, con `javac` y `java` disponibles en `PATH`.
+- MySQL Server activo y accesible desde el computador donde se ejecuta la aplicacion.
+- El conector JDBC incluido en `lib/mysql-connector-j-8.4.0.jar`.
 
-1. Ejecutar `database/moto-mr.sql` en MySQL (recrea las tablas y carga datos de prueba).
-2. Si MySQL usa otro usuario, clave o puerto, editar `db.properties`
-   (o definir las variables de entorno `MOTOMR_DB_USUARIO`, `MOTOMR_DB_CLAVE`, `MOTOMR_DB_HOST`, `MOTOMR_DB_PUERTO`).
-   Por defecto usa `localhost:3306`, usuario `root` y clave vacia.
-3. Abrir la interfaz:
-   - Windows: doble clic en `ejecutar.bat`.
-   - Git Bash, Linux o macOS: `bash ejecutar.sh`.
-   - NetBeans o Eclipse: agregar el `.jar` de `lib/` como libreria y ejecutar la clase `com.motomr.principal.Main`.
+## Preparacion de MySQL
+1. Importar `database/moto-mr.sql` para crear la base `moto_mr`, sus tablas y datos de prueba.
+2. **Atencion:** el script elimina y vuelve a crear las tablas `CONTIENE`, `VENTA`, `PRODUCTO`, `CLIENTE` y `USUARIO`. Si se ejecuta otra vez, se pierden los datos guardados en ellas.
+3. Configurar una cuenta MySQL propia para la aplicacion con permisos sobre `moto_mr`; no hace falta compartir una contrasena personal ni usar `root`. La cuenta que importa el SQL necesita permiso para crear la base y las tablas. Para ejecutar la aplicacion, basta con una cuenta que pueda consultar, insertar, actualizar y eliminar productos.
+
+## Configuracion local
+El archivo `db.properties` es local y no se incluye en Git para proteger las credenciales. Copia `db.properties.example` como `db.properties` en esta carpeta y reemplaza los valores con los de tu servidor:
+
+```properties
+host=localhost
+puerto=3306
+base=moto_mr
+usuario=USUARIO_LOCAL
+clave=CONTRASENA_LOCAL
+```
+
+Tambien se aceptan las variables de entorno `MOTOMR_DB_HOST`, `MOTOMR_DB_PUERTO`, `MOTOMR_DB_BASE`, `MOTOMR_DB_USUARIO` y `MOTOMR_DB_CLAVE`; si estan definidas, tienen prioridad sobre el archivo. Si MySQL esta en otro computador, configura `host` con su direccion y permite la conexion desde el equipo cliente. No publiques `db.properties` ni compartas tu contrasena personal.
+
+## Ejecucion
+- **Windows:** doble clic en `ejecutar.bat` desde esta carpeta.
+- **Git Bash, Linux o macOS:** ejecutar `bash ejecutar.sh` desde esta carpeta.
+- **NetBeans o Eclipse:** agregar el `.jar` de `lib/` como libreria y ejecutar `com.motomr.principal.Main`.
+
+Los lanzadores compilan el codigo y abren la interfaz Swing. Si falla la conexion, comprueba que MySQL este activo, que la base y las tablas existan y que la cuenta configurada tenga acceso.
 
 ## Estructura (paquetes)
 - `com.motomr.conexion` : ConexionBD (conexion JDBC y configuracion)
@@ -44,6 +62,11 @@ Requisitos: JDK 11 o superior y MySQL. El conector `mysql-connector-j` debe esta
 Las tablas y columnas de MySQL se usan como estan en el script (`PRODUCTO`, `ID_Producto`, `Codigo`, ...).
 
 ## Referencias del proyecto
-- Prototipo: frontend/productos.html
 - Base de datos: database/moto-mr.sql
 - Tabla trabajada: PRODUCTO (ID_Producto, Codigo, Nombre, Categoria, Precio, Stock)
+
+## Guia breve de revision
+1. Ejecutar la aplicacion y comprobar que aparezcan los productos de prueba.
+2. Probar la busqueda por codigo o nombre.
+3. Insertar un producto, editarlo y eliminarlo para revisar el CRUD.
+4. Comprobar las validaciones de campos obligatorios, precio mayor que cero, stock entero no negativo y codigo no repetido.
